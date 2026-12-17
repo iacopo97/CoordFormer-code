@@ -132,6 +132,9 @@ def main():
                               iters_per_epoch * scfg['WARMUP'], scfg['WARMUP_RATIO'])
     use_compile = args.compile or mcfg.get('COMPILE', False)
     if use_compile:
+        # the first validation turns TF32 on (coordformer/engine.py), which would recompile the training graph once more
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
         model.compile_forward(training=True, inference=mcfg.get('COMPILE_EVAL', True))
     raw_model = model
     if ddp:
