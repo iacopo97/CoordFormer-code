@@ -1,0 +1,44 @@
+# CoordFormer-S (DINOv3-S+/16) on DIS5K -- paper Table 1b.  [torch.compile variant]
+# Identical to dis5k_coordformer_s.yaml except MODEL.COMPILE (one-off ~1-2 min compilation at the first step).
+# The hyper-parameters that trained checkpoints/coordformer_s_dis5k.pth
+# (best DIS-VD mBIoU 55.04 at epoch 360). Launch: scripts/train.sh configs/dis5k_coordformer_s_compile.yaml <num_gpus>
+SAVE_DIR: output_compile
+SEED: 3407
+
+MODEL:
+  VARIANT: S              # DINOv3 ViT-S+/16 encoder (S | B | L)
+  EMBED_DIM: 384          # LCA width; each of the 4 encoder levels is projected to 384/4 = 96 channels
+  PATCH_SIZE: 8           # full-resolution P x P patch per query
+  HIDDEN_DIM: 256         # query-encoder MLP width
+  N_QUERY: 16384          # random query coordinates per training image
+  PRETRAINED: default     # checkpoints/pretrained/dinov3_vits16plus_pretrain_lvd1689m-4057cbaa.pth
+  COMPILE: true           # torch.compile (static shapes) of the training and validation forward
+  COMPILE_EVAL: true      # validation: fixed 50000-query chunks (last one padded) -> one graph per mode
+
+DATASET:
+  NAME: DIS5K
+  ROOT: data/DIS5K
+
+TRAIN:
+  BATCH_SIZE: 4           # per GPU (paper: 4 GPUs -> 16)
+  EPOCHS: 450             # maximum epochs, with early stopping (below); best DIS-VD epoch of the paper run 360
+  EVAL_INTERVAL: 5
+  EVAL_START: 0
+  AMP: true               # bf16 autocast
+  NUM_WORKERS: 8
+  EARLY_STOP_PATIENCE: 10 # stop after 10 validations (50 epochs) without improvement (paper: early stopping; 0 = off)
+
+OPTIMIZER:
+  NAME: adamw
+  LR: 0.0001
+  WEIGHT_DECAY: 0.0001
+
+SCHEDULER:
+  NAME: warmuppolylr
+  POWER: 0.9
+  MAX_EPOCHS: 1000        # horizon of the poly decay, cut short at TRAIN.EPOCHS (as in the paper runs)
+  WARMUP: 10              # epochs
+  WARMUP_RATIO: 0.1
+
+EVAL:
+  NUM_WORKERS: 8

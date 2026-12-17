@@ -1,0 +1,16 @@
+# weights (each ~120 MB, above GitHub's file limit): see README > Checkpoints
+checkpoints/
+*.pth
+*.pt
+# datasets (links to local copies)
+data/
+# run outputs
+output/
+output_*/
+results/
+*.log
+events.out.tfevents.*
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
