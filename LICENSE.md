@@ -1,6 +1,6 @@
 This Software is licensed under the terms of the following license
 which allows for non-commercial use only. For any other use of the software not
-covered by the terms of this license, please contact Pierluigi Zama Ramirez (pierluigi.zama@unibo.it)
+covered by the terms of this license, please contact Iacopo Curti (iacopo.curti2@unibo.it)
 
 Article 1 – Definitions.
 1. The following terms, as used herein, shall have the following meanings:
@@ -9,7 +9,7 @@ Article 1 – Definitions.
 - "Software" shall mean software CoordFormer: Give Me Any Coordinates and I Will Give You Labels (hereinafter referred to as COORDFORMER) for neural networks trained to operate semantic segmentation of images at arbitrary resolution by querying pixel coordinates. This SW is the implementation of the approach described in “I. Curti, P. Zama Ramirez, A. Petrelli, L. Di Stefano. CoordFormer: Give Me Any Coordinates and I Will Give You Labels.” as uploaded by Licensor to the github repository at https://github.com/iacopo97/CoordFormer-code on December 17 2026, in source code or object code form and any accompanying documentation as well as any modifications or additions uploaded to the same github repository by Licensor. 
 This Software is licensed under the terms of the following license
 which allows for non-commercial use only. For any other use of the software not
-covered by the terms of this license, please contact Pierluigi Zama Ramirez (pierluigi.zama@unibo.it)
+covered by the terms of this license, please contact Iacopo Curti (iacopo.curti2@unibo.it)
 
 
 Article 2 - Grant and scope.
