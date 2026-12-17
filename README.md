@@ -198,8 +198,8 @@ benchmark tools does the same.
   MaSS13K val images: mIoU 66.24 vs 66.20. Use eager mode to reproduce the paper numbers.
 - **Full compiled evaluation:** `scripts/eval_compile.sh 4` runs the Table 1 evaluations with `--compile` and writes
   `results/*_compile.json`, next to the eager results of `scripts/eval.sh`.
-- **Under DDP**, dynamo's graph splitting and inductor's matmul padding are turned off: with them, the DINOv3
-  attention ran in fp32 and went out of memory.
+- **Under DDP**, dynamo's graph splitting (`optimize_ddp`) is turned off: with it, the DINOv3 attention builds its full
+  fp32 attention matrix and runs out of memory.
 
 ### Time and memory benchmark (Fig. 5)
 
