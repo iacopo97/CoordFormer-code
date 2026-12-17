@@ -90,7 +90,7 @@ data/KPIS/{train,val,test}/Task2_WSI_level/<subset>/<id>_wsi.tiff, <id>_mask.tif
 ## Checkpoints
 
 The three CoordFormer-S models are on the Hugging Face Hub:
-[**iacopo97/CoordFormer**](https://huggingface.co/iacopo97/CoordFormer) (private for now; ask for access).
+[**iacopo97/CoordFormer**](https://huggingface.co/iacopo97/CoordFormer).
 
 ```bash
 huggingface-cli download iacopo97/CoordFormer --local-dir checkpoints
